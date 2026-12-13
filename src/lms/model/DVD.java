@@ -3,12 +3,10 @@ package lms.model;
 public class DVD extends LibraryItem {
     private int durationMinutes;
 
-
     public DVD(String id, String title, int durationMinutes) {
         super(id, title);
         setDurationMinutes(durationMinutes);
     }
-
 
     public int getDurationMinutes() {
         return durationMinutes;
@@ -21,9 +19,17 @@ public class DVD extends LibraryItem {
         this.durationMinutes = durationMinutes;
     }
 
-
     @Override
     public double calculateLateFee(int daysLate) {
+        if (daysLate <= 0) {
+            return 0.0;
+        }
         return daysLate * 25.0;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString().replace("}", "") +
+                ", durationMinutes=" + durationMinutes + "}";
     }
 }

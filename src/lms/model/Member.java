@@ -1,6 +1,6 @@
 package lms.model;
 
-public class Member {
+public class Member implements Comparable<Member> {
     private String memberId;
     private String name;
     private int borrowedCount;
@@ -49,5 +49,29 @@ public class Member {
         if (borrowedCount < maxBorrowLimit) {
             borrowedCount++;
         }
+    }
+
+    @Override
+    public int compareTo(Member other) {
+        if (other == null) {
+            return 1;
+        }
+        int countComparison = Integer.compare(this.borrowedCount, other.borrowedCount);
+        if (countComparison != 0) {
+            return countComparison;
+        }
+        if (this.name != null && other.name != null) {
+            int nameComparison = this.name.compareToIgnoreCase(other.name);
+            if (nameComparison != 0) {
+                return nameComparison;
+            }
+        }
+        return this.memberId.compareToIgnoreCase(other.memberId);
+    }
+
+    @Override
+    public String toString() {
+        return "Member{id='" + memberId + "', name='" + name +
+                "', borrowedCount=" + borrowedCount + ", maxBorrowLimit=" + maxBorrowLimit + "}";
     }
 }
